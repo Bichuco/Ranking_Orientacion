@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ranking Orientación</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+<h1>Ranking de Orientación</h1>
+
+<form action="/upload" method="post" enctype="multipart/form-data">
+<input type="file" name="file" required>
+<button type="submit">Subir archivo</button>
+</form>
+
+<table>
+<tr>
+<th>Categoría</th>
+<th>Nombre</th>
+<th>Tiempo</th>
+<th>Puntos</th>
+</tr>
+
+{% for r in ranking %}
+<tr>
+<td>{{ r.categoria }}</td>
+<td>{{ r.nombre }}</td>
+<td>{{ r.tiempo }}</td>
+<td>{{ r.puntos }}</td>
+</tr>
+{% endfor %}
+
+</table>
+</div>
+
+</body>
+</html>
